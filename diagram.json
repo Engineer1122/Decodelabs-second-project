@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "author": "Abdullah Malak",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": -76.8, "left": -81.56, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "pot1", "top": 133.1, "left": -192.2, "attrs": {} },
+    { "type": "wokwi-led", "id": "led1", "top": -80.4, "left": -217, "attrs": { "color": "red" } },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd1",
+      "top": -41.6,
+      "left": 130.4,
+      "attrs": { "pins": "i2c" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 4.8,
+      "left": -221.35,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "pot1:VCC", "esp:3V3", "red", [ "v19.2", "h37.6", "v-268.8" ] ],
+    [ "pot1:GND", "esp:GND.1", "black", [ "v38.4", "h67.2", "v-163.2" ] ],
+    [ "esp:34", "pot1:SIG", "green", [ "h-9.45", "v240", "h-67.2" ] ],
+    [ "led1:A", "r1:1", "green", [ "v0" ] ],
+    [ "r1:2", "esp:26", "green", [ "h0", "v18" ] ],
+    [ "esp:GND.2", "led1:C", "black", [ "v-57.6", "h-249.6", "v19.2" ] ],
+    [ "lcd1:VCC", "esp:5V", "red", [ "h-48", "v182.5", "h-163.2" ] ],
+    [ "lcd1:GND", "esp:GND.3", "black", [ "h-86.4", "v9.6" ] ],
+    [ "lcd1:SDA", "esp:21", "green", [ "h-76.8", "v-9.4" ] ],
+    [ "lcd1:SCL", "esp:22", "green", [ "h-19.2", "v-47.7" ] ]
+  ],
+  "dependencies": {}
+}
